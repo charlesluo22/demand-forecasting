@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2 · Student companion</title>
+<style>
+  :root { --ink:#1d2733; --accent:#0b6b60; --soft:#edf4f3; --line:#c9d6d3; }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width:44rem; margin:0 auto; padding:1.25rem 1rem 3rem; }
+  h1 { font:700 1.6rem/1.25 "Helvetica Neue", Arial, sans-serif; color:var(--ink); margin:.4rem 0 1rem; }
+  h2 { font:700 1.2rem/1.3 "Helvetica Neue", Arial, sans-serif; color:var(--accent); margin:2rem 0 .5rem; }
+  p { margin:.6rem 0; }
+  .edition { font:15px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; margin:0; }
+  .card { border:1px solid var(--line); background:var(--soft); border-radius:8px; padding:.9rem 1rem; margin:1.5rem 0 1rem; }
+  .card h3 { font:700 1.05rem/1.3 "Helvetica Neue", Arial, sans-serif; margin:0 0 .4rem; }
+  details { margin:.5rem 0; border-left:3px solid var(--accent); padding:.1rem 0 .1rem .8rem; }
+  summary { cursor:pointer; font:600 15px/1.5 "Helvetica Neue", Arial, sans-serif; color:var(--accent); }
+  summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  details[open] summary { margin-bottom:.3rem; }
+  .small { font:14px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; }
+  footer { margin-top:2.5rem; border-top:1px solid var(--line); padding-top:.8rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="edition">Student companion to <em>AI in Demand Forecasting for Supply Chain Management: A Hands-on Guide</em>, First Edition, Corrected</p>
+<h1>Chapter 2 · Traditional Forecasting Techniques with Hands-on Implementation Guide</h1>
+<p>This page helps you work through the exercise of this chapter. It gives <strong>hints</strong>, and points you back to the chapter. It does not give answers. Your own written answers are the work.</p>
+<h2>About the numbers you will see</h2>
+<p>Run the notebook from top to bottom. When you run it again, it should print the same numbers, and a classmate's should be very close to yours. Small differences in the last decimal places are normal: different computers and library versions round and calculate slightly differently. Check your method first, then the last digit.</p>
+<h2>Read first</h2>
+<p>Read the section <em>Understanding Performance Evaluation: Start with the End in Mind</em>. It describes the three metrics you will compare. Then read the two model sections, on EMA and on ARIMA, and the exercise's opening paragraph.</p>
+<h2>The walkthrough</h2>
+<p>Run the exercise code, and read each plot and each printed number before you move to the next. The notebooks that train a neural network or try many settings take the longest. If a cell shows no progress for 15 minutes, stop it, check your connection, and run it again.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Before you run anything, write down the four methods the code compares. Which two are models, and which two are simple benchmarks?</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>The exercise's opening paragraph says which method its EMA is. How does that differ from the method the chapter's code calls EMA?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Look at the line plot as well as the printed numbers. Which way does the series move over the three years?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>Every method makes its forecast on the last training day, for the whole test period. Look at the test-period lines, and compare them with where demand goes.</p>
+</details>
+
+<details>
+  <summary>Hint 5</summary>
+  <p>You may see a warning that no frequency information was provided. The library has worked out that the dates are daily. It is harmless.</p>
+</details>
+<h2>Question 1 · the demand pattern</h2>
+<p>Review and interpret the descriptive statistics and visualizations for the dataset. What insights can you gain about the overall demand pattern and any unusual characteristics?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Start with the direction and the size of the change over the three years. Then ask whether any days break that pattern.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Compare the histogram with the line plot. A histogram shows how often each value occurs, not when it occurs.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p><em>Technical Appendix 2.A. Implementing Descriptive Statistics: A Step-by-Step Explanation</em> explains the rows of the printed table.</p>
+</details>
+<h2>Question 2 · how well EMA does</h2>
+<p>Evaluate the performance of the EMA model using the metrics MAE, MAPE, and RMSE. How well does EMA capture the characteristics of the data, and where does it show strengths or weaknesses?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>The part headed <em>Combining All Three Metrics for Comprehensive Evaluation</em> puts the three metrics side by side. Read it first.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Which metric reacts most to a few large misses, and which gives the average miss in the data's own units?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Look at the test-period plot again. Where does the EMA line sit against the actual line, and for how long?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>A number is good or bad only next to another one. Read the EMA row beside the naive row.</p>
+</details>
+<h2>Question 3 · ARIMA, EMA and the benchmarks</h2>
+<p>Evaluate the performance of the ARIMA model using MAE, MAPE, and RMSE. How effectively does ARIMA capture the data's characteristics, and how does its performance compare to EMA and to the naive and seasonal naive benchmarks?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Put the four methods in one small table, one row each, with the three metrics as columns.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Compare one metric at a time. A comparison on one metric is a claim about that metric only.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>The naive forecast repeats the last training value. What has a model shown you if it does not beat that?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>Look at the ARIMA order in the code, the three numbers in brackets. The chapter's ARIMA section explains what each one does.</p>
+</details>
+<h2>Question 4 · inventory during demand spikes</h2>
+<p>As a supply chain manager, consider how the insights from each model could inform inventory planning during periods with demand spikes.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Find the spikes on the line plot, and write down their dates. What do you notice about when they fall?</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Name one inventory decision you would make before a spike. How far ahead would you have to make it?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Say what each model would have told you on that day, and what it would have missed.</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>Ask where the missing information could come from, if not from past demand.</p>
+</details>
+<div class="card">
+  <h3>If you are stuck</h3>
+  <p>Read the part that the hint points to again, before you ask anyone. Then write down what you tried. That is the question to bring to class.</p>
+</div>
+<footer class="small">
+  <p>Code, data and updates: scmaiteaching.org/demand-forecasting-hands-on-guide</p>
+  <p>© 2026 Charles C. Luo. All rights reserved.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 · Student companion</title>
+<style>
+  :root { --ink:#1d2733; --accent:#0b6b60; --soft:#edf4f3; --line:#c9d6d3; }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width:44rem; margin:0 auto; padding:1.25rem 1rem 3rem; }
+  h1 { font:700 1.6rem/1.25 "Helvetica Neue", Arial, sans-serif; color:var(--ink); margin:.4rem 0 1rem; }
+  h2 { font:700 1.2rem/1.3 "Helvetica Neue", Arial, sans-serif; color:var(--accent); margin:2rem 0 .5rem; }
+  p { margin:.6rem 0; }
+  .edition { font:15px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; margin:0; }
+  .card { border:1px solid var(--line); background:var(--soft); border-radius:8px; padding:.9rem 1rem; margin:1.5rem 0 1rem; }
+  .card h3 { font:700 1.05rem/1.3 "Helvetica Neue", Arial, sans-serif; margin:0 0 .4rem; }
+  details { margin:.5rem 0; border-left:3px solid var(--accent); padding:.1rem 0 .1rem .8rem; }
+  summary { cursor:pointer; font:600 15px/1.5 "Helvetica Neue", Arial, sans-serif; color:var(--accent); }
+  summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  details[open] summary { margin-bottom:.3rem; }
+  .small { font:14px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; }
+  footer { margin-top:2.5rem; border-top:1px solid var(--line); padding-top:.8rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="edition">Student companion to <em>AI in Demand Forecasting for Supply Chain Management: A Hands-on Guide</em>, First Edition, Corrected</p>
+<h1>Chapter 3 · Neural Networks for Demand Forecasting: Compared to Traditional Models</h1>
+<p>This page helps you work through the exercise of this chapter. It gives <strong>hints</strong>, and points you back to the chapter. It does not give answers. Your own written answers are the work.</p>
+<h2>About the numbers you will see</h2>
+<p>The naive, EMA and ARIMA numbers should repeat when you run the code again, and be very close to a classmate's. The RNN and LSTM numbers are different: they depend on the random seed, set by SEED in the code. In the same Colab session they should repeat when you run the cell again. In a new session they can change, even with the same SEED, because Colab may give you another machine or newer libraries. They can also differ from a classmate's. Report your own numbers, and say which SEED gave them.</p>
+<h2>Read first</h2>
+<p>Read the paragraphs under <em>Table 3.1</em> and the <em>Key Takeaways</em>. Then read the exercise's opening paragraphs: they explain Part A, Part B and what this exercise calls EMA. <em>Technical Appendix 3. A. Implementing RNN: A Step-by-Step Explanation</em> and <em>Technical Appendix 3. B. Implementing LSTM: A Step-by-Step Explanation</em> explain the networks layer by layer.</p>
+<h2>The walkthrough</h2>
+<p>Run the exercise code from top to bottom. It takes longer than Chapter 2's, because it trains two neural networks. The notebooks that train a neural network or try many settings take the longest. If a cell shows no progress for 15 minutes, stop it, check your connection, and run it again.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Before you run anything, list the methods the exercise compares. Say which are traditional, and which is the simplest possible forecast.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Find the line that fits the scaler. Which days does it learn its minimum and maximum from? Why not from all the days?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Find the window. How many past days does each network read before it forecasts the next one?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>Read the plots before the metrics. The orange line is the actual demand. Follow the other lines through a spike.</p>
+</details>
+
+<details>
+  <summary>Hint 5</summary>
+  <p>The code prints two tables. Write one sentence that says what is different about the two tasks.</p>
+</details>
+<h2>Question 1 · the RNN and LSTM performance</h2>
+<p>Assess the RNN and LSTM models’ forecasting performance (RMSE, MAE, and MAPE). Then change SEED and run the code again: how much do the networks’ results change?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Put the three numbers for each network in a small table, with the SEED at the top, before you write anything.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Say what each number means for a forecast. Chapter 2's section <em>Understanding Performance Evaluation: Start with the End in Mind</em> describes the metrics.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Change SEED, run the code again, and add the new numbers to your table. Two more seeds tell you more than one.</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>Test each sentence you write against every column of your table. Is it still true with the other seeds?</p>
+</details>
+<h2>Question 2 · AI models, traditional models and the naive benchmark</h2>
+<p>Compare RMSE, MAE, and MAPE of the AI-based model (RNN and LSTM) to the traditional forecasting models (EMA and ARIMA) and to the naive benchmark, one day ahead (Part B). Which model has the lowest error overall, and what might explain these results?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Compare like with like: one metric at a time, and only inside Part B.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>For each method in Part B, ask what it knows when it forecasts a day.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Are the gaps between the methods larger than the change you saw when you changed SEED?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>Ask what "overall" means here. If the three metrics do not agree, which one fits the decision you have in mind?</p>
+</details>
+<h2>Question 3 · spikes and the trend</h2>
+<p>Based on the visualization results, how well does each model respond to sudden demand spikes while also capturing the overall trend?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Keep two questions apart: how well a method follows the trend, and what it does on a spike.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Find the first day of a spike. Does any line rise on that day? When do the lines react?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Then look at the days just after the spike. Which lines come back to the normal level quickly?</p>
+</details>
+<h2>Question 4 · inventory during spikes</h2>
+<p>As a supply chain manager, how could you use the models’ insights to plan inventory during spike periods? How might your approach differ if relying on traditional models like EMA/ARIMA versus more complex models like RNN/LSTM?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Pick one spike, and name the inventory decision you would have had to make before it.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>How far ahead must you commit to that decision? Then ask which table, Part A or Part B, is closer to the errors you would face.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Look at the dates of the spikes over the three years. Is there anything a planner knows that none of these methods was told?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>Name one cost of running a neural network that a simple method does not have.</p>
+</details>
+<h2>Question 5 · the takeaways</h2>
+<p>What are the key takeaways from comparing traditional models (EMA and ARIMA) to AI-based models (RNN and LSTM)? Based on your findings, how would you approach demand forecasting differently in a real-world business setting?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Write one takeaway from each of Questions 1 to 4. Which of them would you expect to hold on another product's demand?</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Compare your list with the chapter's <em>Key Takeaways</em>. Does your own table support each point?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Say what you would test on your own data before you trusted either family of models.</p>
+</details>
+<div class="card">
+  <h3>If you are stuck</h3>
+  <p>Read the part that the hint points to again, before you ask anyone. Then write down what you tried. That is the question to bring to class.</p>
+</div>
+<footer class="small">
+  <p>Code, data and updates: scmaiteaching.org/demand-forecasting-hands-on-guide</p>
+  <p>© 2026 Charles C. Luo. All rights reserved.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6 · Student companion</title>
+<style>
+  :root { --ink:#1d2733; --accent:#0b6b60; --soft:#edf4f3; --line:#c9d6d3; }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width:44rem; margin:0 auto; padding:1.25rem 1rem 3rem; }
+  h1 { font:700 1.6rem/1.25 "Helvetica Neue", Arial, sans-serif; color:var(--ink); margin:.4rem 0 1rem; }
+  h2 { font:700 1.2rem/1.3 "Helvetica Neue", Arial, sans-serif; color:var(--accent); margin:2rem 0 .5rem; }
+  p { margin:.6rem 0; }
+  .edition { font:15px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; margin:0; }
+  .card { border:1px solid var(--line); background:var(--soft); border-radius:8px; padding:.9rem 1rem; margin:1.5rem 0 1rem; }
+  .card h3 { font:700 1.05rem/1.3 "Helvetica Neue", Arial, sans-serif; margin:0 0 .4rem; }
+  details { margin:.5rem 0; border-left:3px solid var(--accent); padding:.1rem 0 .1rem .8rem; }
+  summary { cursor:pointer; font:600 15px/1.5 "Helvetica Neue", Arial, sans-serif; color:var(--accent); }
+  summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  details[open] summary { margin-bottom:.3rem; }
+  .small { font:14px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; }
+  footer { margin-top:2.5rem; border-top:1px solid var(--line); padding-top:.8rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="edition">Student companion to <em>AI in Demand Forecasting for Supply Chain Management: A Hands-on Guide</em>, First Edition, Corrected</p>
+<h1>Chapter 6 · AI-Powered Demand Forecasting in Action – A Comprehensive Example</h1>
+<p>This page helps you work through the exercise of this chapter. It gives <strong>hints</strong>, and points you back to the chapter. It does not give answers. Your own written answers are the work.</p>
+<h2>About the numbers you will see</h2>
+<p>Run each notebook from top to bottom. The XGBoost and scenario numbers should be very close to the book's. The LSTM in the second notebook is different: its numbers depend on the random seed and on the computer, so yours can differ from the book's. Check what they say, not their digits.</p>
+<h2>Read first</h2>
+<p>Read Stage 1, from <em>1.1 The Data and Variables</em> to <em>1.4 Data Visualization</em>, and do not skip the note on the data in 1.1. Then read Stage 2, from <em>2.1 Initial Model Selection</em> to <em>2.4. Final Model Selection</em>, and the <em>Key Takeaways</em>. The project at the end of the chapter is the capstone.</p>
+<h2>The walkthrough</h2>
+<p>The chapter's six notebooks follow its pipeline. Run them in order, and read each plot and printed number before you move on. The notebooks that train a neural network or try many settings take the longest. If a cell shows no progress for 15 minutes, stop it, check your connection, and run it again.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p><strong>ch6_1_descriptive.</strong> Find the correlation heatmap, and read its color scale before you read the numbers. Which row do you need first?</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p><strong>ch6_2_initial_model.</strong> Two things to find: how many past days the LSTM reads, and the two benchmark lines printed under its scores.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p><strong>ch6_3_anomaly_detection.</strong> List the detector's inputs before you look at the flagged days. Which differences between flagged and normal days would you expect from that list alone?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p><strong>ch6_4_iterative_selection.</strong> Compare this model's inputs with the LSTM's. From which day does each model take its information?</p>
+</details>
+
+<details>
+  <summary>Hint 5</summary>
+  <p><strong>ch6_5_final_selection.</strong> Before you read the result, work out how many settings the grid search tries, and how many times it fits the model. Which days does it use to choose? If the SHAP import fails, install the package first.</p>
+</details>
+
+<details>
+  <summary>Hint 6</summary>
+  <p><strong>ch6_6_scenario_analysis.</strong> The code prints the range of temperatures in the training data before it predicts. Why does it check the scenarios against that range?</p>
+</details>
+<h2>Question 1 · preparing data</h2>
+<p>What are the key steps in preparing data for AI/ML modeling in demand forecasting?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Use the headings of Stage 1, 1.1 to 1.4, as a checklist. Which steps come after them?</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>When the data have dates, one step needs special care: the split. What must never happen between the test days and the training days?</p>
+</details>
+<h2>Question 2 · feature selection</h2>
+<p>Describe the role of feature selection in demand forecasting. Why is it important to focus on features such as temperature or promotional activities?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Read <em>1.3 Feature Engineering</em>, and the project's step on feature selection.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>What does a model gain from a feature that moves with demand, and what can it lose from one that does not?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Section 2.3 leaves two columns out of the model on purpose. The comment in the code says why.</p>
+</details>
+<h2>Question 3 · hyperparameter tuning</h2>
+<p>How does hyperparameter tuning enhance model performance? Provide examples of parameters tuned in XGBoost.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>The code's parameter grid lists the settings it tries. Name each one, and say what it controls.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Which numbers does training set for you, and which do you have to choose yourself?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Compare the scores before and after tuning. How much of the final result came from tuning, and how much was there before?</p>
+</details>
+<h2>Question 4 · the LSTM's gap</h2>
+<p>Based on the chapter, which model evaluation metric showed a significant gap in performance for the LSTM model? What could be the reasons behind this?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Read the LSTM's scores beside the two benchmark lines printed with them. Which of the three metrics tells you at a glance how the model compares with a simple average?</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Which days does the LSTM get its information from? Which day's drivers move demand in this dataset? The note on the data in Section 1.1 helps.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Try to explain the gap without the words "better algorithm".</p>
+</details>
+<h2>Question 5 · feature importance</h2>
+<p>What is feature importance analysis, and why is it valuable for understanding AI model predictions?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Section 2.3.2 uses two methods. Find them in its steps 10 and 11.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>What can an importance score tell you about the model's predictions, and what can it not tell you about the world?</p>
+</details>
+<h2>Question 6 · non-linear relationships</h2>
+<p>What are the challenges in handling non-linear relationships in demand forecasting data?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Start with <em>2.2 Non-linearity and Anomalies Detection</em>.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>What does a p-value above 0.05 mean in that test, and what does it not mean? The comments in the code answer this carefully.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Look at the temperature scatter plot, Figure 6.3, again. Would a straight line follow it all the way?</p>
+</details>
+<h2>Question 7 · LSTM and XGBoost</h2>
+<p>Compare the strengths of LSTM and XGBoost models in the context of demand forecasting. Which model performed better and why?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Before you say which model is better, write down what each one was given as input, and for which day.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Could a planner have the XGBoost model's inputs on the day before? What would the planner use instead?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Say what each model is suited to, then say what this chapter's comparison does and does not show.</p>
+</details>
+<h2>Question 8 · the temperature scatter plot</h2>
+<p>What insights can be drawn from the scatter plot of temperature vs. demand? How does this information help in demand forecasting?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Find Figure 6.3, and read its axes and its two colors.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Do the points form a line, a curve or a cloud? Does demand change evenly across the temperatures?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>To use this in a forecast, what would you need to know about tomorrow's temperature?</p>
+</details>
+<h2>Question 9 · correlation heatmaps</h2>
+<p>Describe the role of correlation heatmaps in understanding the relationships between demand and other variables.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Find the color scale first, then the demand row.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>What does a heatmap show that a single scatter plot does not, and what does it hide?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>A correlation near zero means no straight-line link. What else could still be there?</p>
+</details>
+<h2>Question 10 · tuning risks</h2>
+<p>What are the potential risks if a forecasting model is not tuned correctly, and how can cross-validation help mitigate these risks?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Section 2.3.2 covers tuning and cross-validation. Read both parts.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>How would you know whether a model will work on days it has not seen?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>The cross-validation here keeps the days in order. What would go wrong if it did not?</p>
+</details>
+<h2>The project (capstone)</h2>
+<details>
+  <summary>Hint 1</summary>
+  <p>The steps run from choosing a dataset to simulating scenarios. Plan your time across all six before you start the first.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Download the dataset yourself, with your own Kaggle account, and follow its terms.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>The deliverables are listed at the end of the brief. Check your work against that list, not against the steps.</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>Before you compare models, write down three things for each: its inputs, the days it was trained on, and the days it is scored on. Add a simple benchmark to the same table.</p>
+</details>
+
+<details>
+  <summary>Hint 5</summary>
+  <p>The report asks for a business recommendation as well as the results. Who will act on it, and by when must they decide?</p>
+</details>
+<div class="card">
+  <h3>If you are stuck</h3>
+  <p>Read the part that the hint points to again, before you ask anyone. Then write down what you tried. That is the question to bring to class.</p>
+</div>
+<footer class="small">
+  <p>Code, data and updates: scmaiteaching.org/demand-forecasting-hands-on-guide</p>
+  <p>© 2026 Charles C. Luo. All rights reserved.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5 · Student companion</title>
+<style>
+  :root { --ink:#1d2733; --accent:#0b6b60; --soft:#edf4f3; --line:#c9d6d3; }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width:44rem; margin:0 auto; padding:1.25rem 1rem 3rem; }
+  h1 { font:700 1.6rem/1.25 "Helvetica Neue", Arial, sans-serif; color:var(--ink); margin:.4rem 0 1rem; }
+  h2 { font:700 1.2rem/1.3 "Helvetica Neue", Arial, sans-serif; color:var(--accent); margin:2rem 0 .5rem; }
+  p { margin:.6rem 0; }
+  .edition { font:15px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; margin:0; }
+  .card { border:1px solid var(--line); background:var(--soft); border-radius:8px; padding:.9rem 1rem; margin:1.5rem 0 1rem; }
+  .card h3 { font:700 1.05rem/1.3 "Helvetica Neue", Arial, sans-serif; margin:0 0 .4rem; }
+  details { margin:.5rem 0; border-left:3px solid var(--accent); padding:.1rem 0 .1rem .8rem; }
+  summary { cursor:pointer; font:600 15px/1.5 "Helvetica Neue", Arial, sans-serif; color:var(--accent); }
+  summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  details[open] summary { margin-bottom:.3rem; }
+  .small { font:14px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; }
+  footer { margin-top:2.5rem; border-top:1px solid var(--line); padding-top:.8rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="edition">Student companion to <em>AI in Demand Forecasting for Supply Chain Management: A Hands-on Guide</em>, First Edition, Corrected</p>
+<h1>Chapter 5 · Gradient Boosting for High-Performance Forecasting</h1>
+<p>This page helps you work through the exercise of this chapter. It gives <strong>hints</strong>, and points you back to the chapter. It does not give answers. Your own written answers are the work.</p>
+<h2>About the numbers you will see</h2>
+<p>Run the notebook from top to bottom. When you run it again, it should print the same numbers, and a classmate's should be very close to yours. Small differences in the last decimal places are normal: different computers and library versions round and calculate slightly differently. Check your method first, then the last digit.</p>
+<h2>Read first</h2>
+<p>Read the <em>Key Takeaways</em> and the section <em>Improving Model Performance: From Insights to Action</em>. Then read <em>Technical Appendix 5.B</em>, which explains the code piece by piece. One warning about a name: the column Weather_Spikes holds temperature in degrees Celsius.</p>
+<h2>The walkthrough</h2>
+<p>The book prints no code for this exercise. Start from the chapter's own model: run the notebook <code>ch5_gradient_boost_student.ipynb</code> from top to bottom once, then add a cell of your own for each question. The notebooks that train a neural network or try many settings take the longest. If a cell shows no progress for 15 minutes, stop it, check your connection, and run it again.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Note which columns the model is trained on, and which one is the target. The questions add or change columns.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Save the scores of this first run. You need them to compare.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>The notebook's second code cell prints two simple benchmarks. Read the model's scores beside them before you call the model good or bad.</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>The notebook's third code cell scores the features in two ways. Do the two ways agree on the most important feature? If not, what does each one count?</p>
+</details>
+<h2>Question 1 · the interaction term</h2>
+<p>Interaction Terms: Create an interaction term between Price Index and temperature (the Weather_Spikes column) in the dataset to capture their combined effect on demand. Retrain the model using this new feature. Evaluate the model's performance metrics (MAE, R²) with and without the interaction term. Does the interaction term improve the model’s performance? What does this reveal about the relationship between these features and demand?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Make the new column before the split, and keep everything else the same: the weeks, the settings and the seed.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Read the two sets of scores side by side. How large is the change compared with the model's average error?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>What can a tree already do with two separate features, before you multiply them for it?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>One test period gives one comparison. How sure can you be from 32 weeks?</p>
+</details>
+<h2>Question 2 · residual analysis</h2>
+<p>Residual Analysis: Create a residual plot showing the relationship between Predicted Demand and residuals. Highlight the horizontal reference line at zero. Analyze whether residuals are randomly distributed or if patterns suggest model bias. What could cause the observed patterns, and how might the model be improved?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>A residual is the actual value minus the predicted value. Check the sign before you read the plot.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Look at the weeks with the lowest predicted demand, then at those with the highest. Is the cloud centered on zero at both ends?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>A pattern in the residuals is evidence about what the model is missing. List two things that could cause the one you see.</p>
+</details>
+<h2>Question 3 · the correlation matrix</h2>
+<p>Correlation Matrix: Generate a correlation matrix for the dataset. Identify the strongest correlations between features and demand. Based on the correlation values, which features appear to be the most influential drivers of demand, and why?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Read the Demand row, and sort the values by size, ignoring the sign.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Compare that order with the two importance scores printed by the notebook. Which differences need an explanation?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Say what a correlation can show, and what it cannot show about cause.</p>
+</details>
+<h2>Question 4 · SHAP values</h2>
+<p>SHAP Values: Generate a SHAP summary plot to visualize the contribution of features to the model's predictions. How does SHAP enhance the interpretability of the model, and why is this important for decision-making in a business context?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Each feature has a row. A point's horizontal position shows how far the feature pushed one prediction, and its color shows the feature's value.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Does a high value of a feature always push the prediction the same way?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>What can a manager do with the explanation of one prediction that an overall score does not allow?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>If the SHAP import fails with a missing module, install the package in the notebook first.</p>
+</details>
+<div class="card">
+  <h3>If you are stuck</h3>
+  <p>Read the part that the hint points to again, before you ask anyone. Then write down what you tried. That is the question to bring to class.</p>
+</div>
+<footer class="small">
+  <p>Code, data and updates: scmaiteaching.org/demand-forecasting-hands-on-guide</p>
+  <p>© 2026 Charles C. Luo. All rights reserved.</p>
+</footer>
+</main>
+</body>
+</html>

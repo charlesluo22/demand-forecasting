@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4 · Student companion</title>
+<style>
+  :root { --ink:#1d2733; --accent:#0b6b60; --soft:#edf4f3; --line:#c9d6d3; }
+  body { margin:0; background:#fff; color:var(--ink); font:17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width:44rem; margin:0 auto; padding:1.25rem 1rem 3rem; }
+  h1 { font:700 1.6rem/1.25 "Helvetica Neue", Arial, sans-serif; color:var(--ink); margin:.4rem 0 1rem; }
+  h2 { font:700 1.2rem/1.3 "Helvetica Neue", Arial, sans-serif; color:var(--accent); margin:2rem 0 .5rem; }
+  p { margin:.6rem 0; }
+  .edition { font:15px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; margin:0; }
+  .card { border:1px solid var(--line); background:var(--soft); border-radius:8px; padding:.9rem 1rem; margin:1.5rem 0 1rem; }
+  .card h3 { font:700 1.05rem/1.3 "Helvetica Neue", Arial, sans-serif; margin:0 0 .4rem; }
+  details { margin:.5rem 0; border-left:3px solid var(--accent); padding:.1rem 0 .1rem .8rem; }
+  summary { cursor:pointer; font:600 15px/1.5 "Helvetica Neue", Arial, sans-serif; color:var(--accent); }
+  summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  details[open] summary { margin-bottom:.3rem; }
+  .small { font:14px/1.5 "Helvetica Neue", Arial, sans-serif; color:#5f6b78; }
+  footer { margin-top:2.5rem; border-top:1px solid var(--line); padding-top:.8rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="edition">Student companion to <em>AI in Demand Forecasting for Supply Chain Management: A Hands-on Guide</em>, First Edition, Corrected</p>
+<h1>Chapter 4 · Random Forests for Robust Forecasting</h1>
+<p>This page helps you work through the exercise of this chapter. It gives <strong>hints</strong>, and points you back to the chapter. It does not give answers. Your own written answers are the work.</p>
+<h2>About the numbers you will see</h2>
+<p>Run the notebook from top to bottom. When you run it again, it should print the same numbers, and a classmate's should be very close to yours. Small differences in the last decimal places are normal: different computers and library versions round and calculate slightly differently. Check your method first, then the last digit. The forest is trained with a fixed random seed, so its numbers repeat when you run it again.</p>
+<h2>Read first</h2>
+<p>Read the <em>Key Takeaways</em>. Then read <em>Technical Appendix 4.A. Implementing Random Forest: A Step-by-Step Explanation</em>, and keep <em>Technical Appendix 4.B. Performance Metrics. R-squared</em> to hand: several questions compare R² scores.</p>
+<h2>The walkthrough</h2>
+<p>The exercise prints its code first and its ten questions after it. Run the notebook from top to bottom once, then answer the questions from its output. The notebooks that train a neural network or try many settings take the longest. If a cell shows no progress for 15 minutes, stop it, check your connection, and run it again.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Save each printed score as you go. You will compare them in Questions 7, 8 and 10.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Every split in the code has shuffle=False. What does that do to the order of the weeks, and why does it matter for a forecast?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>The model uses each week's drivers to estimate that same week's demand. Would a planner know those drivers in advance?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>If the notebook stops at its imports with a missing module, install that module first, then run it again.</p>
+</details>
+<h2>Question 1 · the dataset</h2>
+<p>Explore the Dataset: Load the dataset used in the chapter into a Python environment. Display the first five rows and summary statistics for all features. Identify which feature has the highest variance and discuss how it might impact demand.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>The printed summary gives each feature's standard deviation (std). Variance is the square of it.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>The features are in different units. What does that mean for a comparison of their variances?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>The first five rows are not printed by the code. One short line adds them.</p>
+</details>
+<h2>Question 2 · relationships with demand</h2>
+<p>Visualize Data Relationships: Create scatter plots or line charts to explore the relationships between the target variable (Demand) and other features (Price Index, Weather Spikes, etc.). Based on the visualizations, which features appear to have a strong correlation with demand? Justify your answer.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Make one scatter plot per feature, with demand on the vertical axis.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>For each plot, say whether demand moves up, down or neither, and how wide the cloud is.</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Then check your reading against a correlation table. Do your eyes and the numbers agree?</p>
+</details>
+<h2>Question 3 · training and testing scores</h2>
+<p>Train a Random Forest Model: Split the dataset by time into training and testing sets (the last 20% of the weeks as the test set). Train a Random Forest Regressor with default hyperparameters using the training data. What is the training and testing accuracy (e.g., R² score) of the model? Is there any evidence of overfitting or underfitting?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>The code prints the score on the test weeks. For the training score, let the model predict the training weeks, and score those predictions in the same way.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Put the two scores side by side. What does a large gap tell you about the model?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Which of the two scores would you quote to a manager, and why?</p>
+</details>
+<h2>Question 4 · feature importance</h2>
+<p>Feature Importance Analysis: Use the trained Random Forest model to calculate feature importance scores and create a bar chart to visualize them. Which features are the most important for predicting demand, and why might they have high importance?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>The code prints a bar chart. Read the features in order, from the longest bar.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>An importance score says how much the model uses a feature. Does it say in which direction demand moves?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Does it say that changing the feature would change demand?</p>
+</details>
+<h2>Question 5 · performance against the benchmarks</h2>
+<p>Evaluate Model Performance: Calculate performance metrics for the testing set and compare them with the naive and training-mean benchmarks that the code prints. Based on these metrics, how well does the model predict demand?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Which of the printed metrics are in units of demand?</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Read the model's MAE beside the two benchmark lines. Which benchmark is harder to beat on these data?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p><em>What R² does not tell us</em>, in Appendix 4.B, helps you word your conclusion.</p>
+</details>
+<h2>Question 6 · actual against predicted demand</h2>
+<p>Plot Actual vs. Predicted Demand: Create a line plot to compare actual demand values to predicted demand values from the testing set. Does the model consistently underpredict or overpredict in certain ranges? Discuss any visible trends.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Plot both lines over the test weeks on one chart.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Look at the highest-demand weeks and the lowest-demand weeks separately. On which side does the model miss in each group?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Where do the model's predictions sit compared with the average?</p>
+</details>
+<h2>Question 7 · the interaction term</h2>
+<p>Interaction Terms: Create an interaction term between Price Index and Weather Spikes and add it as a new feature. Retrain the model. Does the interaction term improve model performance? What does this suggest about the relationship between these features?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>What has to stay the same between the two runs for their scores to be comparable?</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Compare the new R² with the first one. Is the change large enough to matter?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>The chapter says how these data were generated. Read that sentence in the <em>Summary</em> again before you explain your result.</p>
+</details>
+<h2>Question 8 · lagged demand</h2>
+<p>Lagged Variables: Add lagged versions of Demand (e.g., demand from the previous week and two weeks ago) as new features and retrain the model. How do lagged variables impact the model’s predictive power? Discuss their usefulness for time-series data.</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Check that each lagged column uses only weeks before the week it helps to predict.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Two weeks are lost when you add the lags. Which ones, and what does that do to the split?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Ask whether last week's demand tells you anything about this week's in these data. A plot of one against the other helps.</p>
+</details>
+<h2>Question 9 · a hypothetical scenario</h2>
+<p>Forecasting Under Hypothetical Scenarios: Simulate a new scenario by modifying Weather Spikes and Economic Indicator values (e.g., unusually high weather events or economic downturns). Use the Random Forest model to predict demand under these conditions. What changes do you observe in predicted demand? How can this simulation help in strategic planning?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Find which two features the code changes, by how much, and in which direction.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>The code prints the new predictions only. What do you need to print beside them to see a change?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Are the changed values still inside the range the model was trained on? Why does that matter for a forest?</p>
+</details>
+
+<details>
+  <summary>Hint 4</summary>
+  <p>Say which stock decision this scenario would change.</p>
+</details>
+<h2>Question 10 · monthly instead of weekly data</h2>
+<p>Impact of Data Granularity: Aggregate the dataset to monthly demand instead of weekly and retrain the model. How does reducing data granularity impact the model's ability to predict demand? Which level of granularity would you recommend and why?</p>
+<details>
+  <summary>Hint 1</summary>
+  <p>Check how the code turns weeks into months before you read the new score.</p>
+</details>
+
+<details>
+  <summary>Hint 2</summary>
+  <p>Count the months in the training set and in the test set. How much can a score based on so few points tell you?</p>
+</details>
+
+<details>
+  <summary>Hint 3</summary>
+  <p>Which decision is made monthly, and which weekly? Let the decision choose the level of detail.</p>
+</details>
+<div class="card">
+  <h3>If you are stuck</h3>
+  <p>Read the part that the hint points to again, before you ask anyone. Then write down what you tried. That is the question to bring to class.</p>
+</div>
+<footer class="small">
+  <p>Code, data and updates: scmaiteaching.org/demand-forecasting-hands-on-guide</p>
+  <p>© 2026 Charles C. Luo. All rights reserved.</p>
+</footer>
+</main>
+</body>
+</html>

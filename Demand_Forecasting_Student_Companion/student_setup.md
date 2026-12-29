@@ -6,7 +6,7 @@
 1. You need a web browser and an internet connection. You do not install Python.
 2. Sign in to Google Colab (colab.research.google.com) with a Google account.
 3. Get the files. This sheet, the chapter pages and the folder `notebooks` are in one folder on GitHub. Click a file's name, then the button "Download raw file" (an arrow pointing down, above the file's content). Save the files in one folder on your computer. To get everything at once, open github.com/charlesluo22/demand-forecasting, choose Code, then Download ZIP, and unpack the file.
-4. Open `ch1_setup_student.ipynb` in Colab (File, then Upload notebook) and run its one code cell: click in it and press Shift + Enter. It ends with "Setup OK".
+4. Open `ch1_setup_student.ipynb` in Colab (on GitHub, click "Open in Colab" beside its name on the folder page; or in Colab choose File, then Upload notebook) and run its one code cell: click in it and press Shift + Enter. It ends with "Setup OK".
 
 **Working through a chapter**
 1. Open the chapter's page (`Chapter 0N - Student companion.html`) from your folder, in your browser. Read "Read first", and read that part of the book.

@@ -11,30 +11,30 @@ You don't need to copy code from the book: these notebooks contain the code of C
 
 ## Notebooks
 
-| Chapter | Notebook | What it holds |
-|---|---|---|
-| 2 | `ch2-descriptive stats.ipynb` | Descriptive statistics, Figure 2.1, Appendix 2.A |
-| 2 | `EMA.ipynb` | Exponential smoothing with a trend (Holt), Appendix 2.B |
-| 2 | `ARIMA.ipynb` | ARIMA(5,1,0), Appendix 2.C |
-| 2 | `ch2-exercise.ipynb` | The exercise |
-| 3 | `RNN.ipynb` | The RNN |
-| 3 | `LSTM.ipynb` | The LSTM |
-| 3 | `Table3_1.ipynb` | Table 3.1 and Figure 3.5: six methods on the same 220 test days |
-| 3 | `App3A_RNN.ipynb` | Appendix 3.A: the RNN, step by step |
-| 3 | `App3B_LSTM.ipynb` | Appendix 3.B: the LSTM, step by step |
-| 3 | `ch3-exercise.ipynb` | The exercise |
-| 4 | `Random Forest.ipynb` | The random forest; Appendices 4.A and 4.B |
-| 4 | `ch4_exercise.ipynb` | The exercise |
-| 5 | `Gradient-Boost.ipynb` | XGBoost |
-| 5 | `ch5_appendix_5B.ipynb` | Appendix 5.B: XGBoost, step by step |
-| 5 | `ch5_appendix_5C.ipynb` | Appendix 5.C: tuning |
-| 5 | `ch5_appendix_5E.ipynb` | Appendix 5.E: added features and regularization |
-| 6 | `ch6_1_descriptive.ipynb` | Figures 6.1 to 6.5 |
-| 6 | `ch6_2_initial_model.ipynb` | The first model, an LSTM; tests for non-linearity |
-| 6 | `ch6_3_anomaly_detection.ipynb` | Anomaly detection |
-| 6 | `ch6_4_iterative_selection.ipynb` | The first XGBoost model |
-| 6 | `ch6_5_final_selection.ipynb` | The tuned XGBoost model |
-| 6 | `ch6_6_scenario_analysis.ipynb` | Temperature scenarios |
+| Chapter | Notebook | What it holds | Run it |
+|---|---|---|---|
+| 2 | `ch2-descriptive stats.ipynb` | Descriptive statistics, Figure 2.1, Appendix 2.A | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch2-descriptive%20stats.ipynb) |
+| 2 | `EMA.ipynb` | Exponential smoothing with a trend (Holt), Appendix 2.B | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/EMA.ipynb) |
+| 2 | `ARIMA.ipynb` | ARIMA(5,1,0), Appendix 2.C | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ARIMA.ipynb) |
+| 2 | `ch2-exercise.ipynb` | The exercise | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch2-exercise.ipynb) |
+| 3 | `RNN.ipynb` | The RNN | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/RNN.ipynb) |
+| 3 | `LSTM.ipynb` | The LSTM | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/LSTM.ipynb) |
+| 3 | `Table3_1.ipynb` | Table 3.1 and Figure 3.5: six methods on the same 220 test days | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/Table3_1.ipynb) |
+| 3 | `App3A_RNN.ipynb` | Appendix 3.A: the RNN, step by step | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/App3A_RNN.ipynb) |
+| 3 | `App3B_LSTM.ipynb` | Appendix 3.B: the LSTM, step by step | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/App3B_LSTM.ipynb) |
+| 3 | `ch3-exercise.ipynb` | The exercise | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch3-exercise.ipynb) |
+| 4 | `Random Forest.ipynb` | The random forest; Appendices 4.A and 4.B | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/Random%20Forest.ipynb) |
+| 4 | `ch4_exercise.ipynb` | The exercise | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch4_exercise.ipynb) |
+| 5 | `Gradient-Boost.ipynb` | XGBoost | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/Gradient-Boost.ipynb) |
+| 5 | `ch5_appendix_5B.ipynb` | Appendix 5.B: XGBoost, step by step | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch5_appendix_5B.ipynb) |
+| 5 | `ch5_appendix_5C.ipynb` | Appendix 5.C: tuning | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch5_appendix_5C.ipynb) |
+| 5 | `ch5_appendix_5E.ipynb` | Appendix 5.E: added features and regularization | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch5_appendix_5E.ipynb) |
+| 6 | `ch6_1_descriptive.ipynb` | Figures 6.1 to 6.5 | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch6_1_descriptive.ipynb) |
+| 6 | `ch6_2_initial_model.ipynb` | The first model, an LSTM; tests for non-linearity | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch6_2_initial_model.ipynb) |
+| 6 | `ch6_3_anomaly_detection.ipynb` | Anomaly detection | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch6_3_anomaly_detection.ipynb) |
+| 6 | `ch6_4_iterative_selection.ipynb` | The first XGBoost model | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch6_4_iterative_selection.ipynb) |
+| 6 | `ch6_5_final_selection.ipynb` | The tuned XGBoost model | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch6_5_final_selection.ipynb) |
+| 6 | `ch6_6_scenario_analysis.ipynb` | Temperature scenarios | [Open in Colab](https://colab.research.google.com/github/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_First_Edition_Corrected/ch6_6_scenario_analysis.ipynb) |
 
 Chapters 1 and 7 have no code. The exercise of Chapter 5 starts from `Gradient-Boost.ipynb`; the [student companion](https://github.com/charlesluo22/demand-forecasting/tree/main/Demand_Forecasting_Student_Companion) has a version with hints. The project of Chapter 6 uses a Kaggle dataset, which you download with your own account.
 
@@ -54,7 +54,7 @@ In Colab, the notebooks read the data from the addresses printed in the book, in
 
 ## Running a notebook
 
-- **In Google Colab:** if you don't have the notebook yet, open https://github.com/charlesluo22/demand-forecasting, click its folder and its name, then the button "Download raw file". In Colab choose File, then Upload notebook, and pick the saved file. Colab already has most of the libraries. If an import fails, install that library with `pip`, as the book's section on Google Colab shows. New to Colab? See the [setup sheet](https://github.com/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_Student_Companion/student_setup.md).
+- **In Google Colab:** click "Open in Colab" beside the notebook's name in the table above, sign in with a Google account, and choose Runtime, then Run all. The link opens the current version on GitHub. If it doesn't work, choose File, then Upload notebook in Colab, and pick the notebook's file. Colab already has most of the libraries. If an import fails, install that library with `pip`, as the book's section on Google Colab shows. New to Colab? See the [setup sheet](https://github.com/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_Student_Companion/student_setup.md).
 - **On your own computer:** with Python 3.11. If you don't have this folder yet, download the whole repository (on its front page: Code, then Download ZIP) and unpack it. In this folder run `pip install -r requirements.txt notebook`, then `jupyter notebook`, and open the notebook. It uses the files in `data/`, which is next to it. The stored results were made on a Mac with Apple silicon; other computers have not been tried.
 
 Each notebook's first cell names the versions its stored results were made with, and the second prints yours. With an older pandas, the Chapter 2 notebooks can print `SettingWithCopyWarning`; the forecasts are not affected.

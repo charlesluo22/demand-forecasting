@@ -17,7 +17,7 @@ For students, and for readers working through the book on their own. Start with 
 - `Chapter 06 - Student companion.html`
 - `Chapter 07 - Student companion.html`
 
-**Eleven notebooks for Chapters 1 to 6**, written for Google Colab. Chapter 7 has none. "Open in Colab" opens a notebook there in one click.
+**Eleven notebooks for Chapters 1 to 6**, written for Google Colab. Chapter 7 has none. "Open in Colab" opens a notebook there in one click. You don't need a GPU or TPU. If Colab says "Failed to assign a backend", or prints warnings, see `student_setup.md`.
 
 | Notebook | Run it |
 |---|---|

@@ -13,7 +13,9 @@
 2. Open the chapter's notebook in Colab. It holds the same hints as the page. Chapter 7 has no notebook.
 3. Run the notebook from top to bottom, one cell at a time (Shift + Enter runs a cell and moves to the next). Read each plot and printed result before you move on.
 4. The notebooks that train a neural network or try many settings take the longest. If a cell shows no progress for 15 minutes, stop it, check your connection, and run it again.
-5. A message that contains the word "Warning" is not an error: the code goes on. An error stops the notebook, and its last line names the problem.
+5. A message that contains the word "Warning" is not an error: the code goes on. The Chapter 2 notebook can print several long ones with the name `SettingWithCopyWarning`; they do not affect the results. An error stops the notebook, and its last line names the problem.
+6. You do not need a GPU or TPU. Leave the runtime type on CPU.
+7. If Colab says "Failed to assign a backend", this comes from Google, not from the notebook. Colab has no free machine for your account at the moment, usually after many notebooks in a short time. Wait a few hours, or use another Google account. To avoid it, run one notebook at a time, and choose Runtime, then Disconnect and delete runtime, before you open the next.
 
 **Honesty**
 - You may use AI assistants for code, unless an instructor says otherwise. Say where you used them, and check every number they give you against what the notebook prints.

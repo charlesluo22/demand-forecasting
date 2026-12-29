@@ -54,10 +54,11 @@ In Colab, the notebooks read the data from the addresses printed in the book, in
 
 ## Running a notebook
 
-- **In Google Colab:** click "Open in Colab" beside the notebook's name in the table above, sign in with a Google account, and choose Runtime, then Run all. The link opens the current version on GitHub. If it doesn't work, choose File, then Upload notebook in Colab, and pick the notebook's file. Colab already has most of the libraries. If an import fails, install that library with `pip`, as the book's section on Google Colab shows. New to Colab? See the [setup sheet](https://github.com/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_Student_Companion/student_setup.md).
+- **In Google Colab:** click "Open in Colab" beside the notebook's name in the table above, sign in with a Google account, and choose Runtime, then Run all. The results you see before that are the ones saved with the notebook. The link opens the current version on GitHub. If it doesn't work, choose File, then Upload notebook in Colab, and pick the notebook's file. Colab already has most of the libraries. If an import fails, install that library with `pip`, as the book's section on Google Colab shows. You don't need a GPU or TPU: leave the runtime type on CPU. New to Colab? See the [setup sheet](https://github.com/charlesluo22/demand-forecasting/blob/main/Demand_Forecasting_Student_Companion/student_setup.md).
+- **If Colab says "Failed to assign a backend":** this comes from Google, not from the notebook. Colab has no free machine for your account at the moment, usually after many notebooks in a short time. Wait a few hours, or use another Google account. To avoid it, run one notebook at a time, and choose Runtime, then Disconnect and delete runtime, before you open the next.
 - **On your own computer:** with Python 3.11. If you don't have this folder yet, download the whole repository (on its front page: Code, then Download ZIP) and unpack it. In this folder run `pip install -r requirements.txt notebook`, then `jupyter notebook`, and open the notebook. It uses the files in `data/`, which is next to it. The stored results were made on a Mac with Apple silicon; other computers have not been tried.
 
-Each notebook's first cell names the versions its stored results were made with, and the second prints yours. With an older pandas, the Chapter 2 notebooks can print `SettingWithCopyWarning`; the forecasts are not affected.
+Each notebook's first cell names the versions its stored results were made with, and the second prints yours.
 
 With other versions, or on another computer, the results can differ slightly. Those of the neural networks (Chapters 3 and 6) can differ by more.
 

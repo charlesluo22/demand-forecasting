@@ -10,7 +10,7 @@ DOI of the book's code and data, version 1.0.0: https://doi.org/10.5281/zenodo.2
 | [`Demand_Forecasting_Student_Companion`](Demand_Forecasting_Student_Companion) | Pages with hints and notebooks for students and for readers working on their own |
 | [`data`](data) | The data files, at the addresses printed in the book |
 
-**To run a notebook,** open one of the first two folders and click "Open in Colab" beside the notebook's name. New to Python or Google Colab? Start with the [setup sheet](Demand_Forecasting_Student_Companion/student_setup.md).
+**To run a notebook,** open one of the first two folders and click "Open in Colab" beside the notebook's name. You don't need a GPU or TPU. New to Python or Google Colab, or does Colab say "Failed to assign a backend"? See the [setup sheet](Demand_Forecasting_Student_Companion/student_setup.md).
 
 **Questions, corrections and your own results** are welcome in the [discussion forum](https://github.com/charlesluo22/demand-forecasting/discussions). To write there you need a free GitHub account; to read and download you don't.
 
